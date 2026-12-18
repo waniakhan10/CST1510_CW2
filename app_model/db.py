@@ -8,3 +8,10 @@ def connect_database(path=DB_PATH):
     """Open the database file (it is created if it does not exist) and return the connection."""
     path.parent.mkdir(exist_ok=True)
     return sqlite3.connect(path)
+
+from groq import Groq
+import streamlit as st
+
+client = Groq(
+    api_key=st.secrets["AI_API_KEY"]
+)
